@@ -44,11 +44,11 @@ struct HomeScreen: View {
                 Button("完成") { searchFocused = false }
             }
         }
-        .animation(reduceMotion ? nil : .smooth(duration: 0.4), value: isSearching)
-        .onChange(of: model.selectedPlace) { _, place in
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: isSearching)
+        .onChange(of: model.selectedPlace) { place in
             if place != nil { searchFocused = false }
         }
-        .onChange(of: model.isNavigationActive) { _, active in
+        .onChange(of: model.isNavigationActive) { active in
             if active { searchFocused = false }
         }
     }

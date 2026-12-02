@@ -343,7 +343,7 @@ board model before flashing; board-level connections and firmware steps are in t
 
 | Purpose | Environment |
 | --- | --- |
-| iPhone app | iOS 17+; Mac, Xcode 16+ / Swift 6 toolchain, XcodeGen |
+| iPhone app | iOS 16.1+ (this compatibility branch); Mac, Xcode 16+ / Swift 6 toolchain, XcodeGen |
 | Round-display firmware | ESP-IDF **5.5.5**, Waveshare BSP **3.0.0** |
 | Shared UI | LVGL at the **pinned commit for 9.5.0** |
 | Route gateway | Node.js 20+; Node.js 24+ recommended to run the configuration examples in this document |

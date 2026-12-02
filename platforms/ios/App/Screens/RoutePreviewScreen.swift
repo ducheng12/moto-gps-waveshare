@@ -75,7 +75,7 @@ struct RoutePreviewScreen: View {
                                 candidate: candidate,
                                 isSelected: candidate.id == model.selectedRoutePreviewID
                             ) {
-                                withAnimation(reduceMotion ? nil : .snappy(duration: 0.25)) {
+                                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
                                     model.selectRoutePreview(candidate.id)
                                 }
                             }

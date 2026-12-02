@@ -18,7 +18,7 @@ version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app_
 build_number="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app_path/Info.plist")"
 mkdir -p "$staging_dir/Payload"
 ditto "$app_path" "$staging_dir/Payload/Glimpse.app"
-ipa_path="$output_dir/Glimpse-$version-$build_number-unsigned.ipa"
+ipa_path="$output_dir/Glimpse-$version-$build_number-ios16-unsigned.ipa"
 ditto -c -k --keepParent "$staging_dir/Payload" "$ipa_path"
 python3 "$repo_root/scripts/ios/verify_sideload_ipa.py" "$ipa_path"
 (cd "$output_dir" && shasum -a 256 "$(basename "$ipa_path")" > SHA256SUMS.txt)

@@ -2,6 +2,25 @@ import MapKit
 import MotoNavigationCore
 import SwiftUI
 
+/// iOS 16-compatible replacement for `registerForTraitChanges(_:handler:)`.
+/// MapKit overlay colours are resolved from traits, so refresh them when the
+/// system appearance or accessibility contrast changes.
+private final class TraitAwareMapView: MKMapView {
+    var onTraitChange: ((TraitAwareMapView) -> Void)?
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard let previousTraitCollection else {
+            onTraitChange?(self)
+            return
+        }
+        if previousTraitCollection.userInterfaceStyle != traitCollection.userInterfaceStyle ||
+            previousTraitCollection.accessibilityContrast != traitCollection.accessibilityContrast {
+            onTraitChange?(self)
+        }
+    }
+}
+
 struct RouteOverviewMap: UIViewRepresentable {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -15,12 +34,9 @@ struct RouteOverviewMap: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> MKMapView {
-        let mapView = MKMapView(frame: .zero)
+        let mapView = TraitAwareMapView(frame: .zero)
         mapView.delegate = context.coordinator
-        mapView.registerForTraitChanges([
-            UITraitUserInterfaceStyle.self,
-            UITraitAccessibilityContrast.self
-        ]) { [weak coordinator = context.coordinator] (mapView: MKMapView, _: UITraitCollection) in
+        mapView.onTraitChange = { [weak coordinator = context.coordinator] mapView in
             coordinator?.refreshRouteAppearance(on: mapView)
         }
         mapView.mapType = .mutedStandard

@@ -222,11 +222,19 @@ private struct MapCitySearchView: View {
                 Text(message)
                 Button("重试") { search.search() }
             } else if search.cities.isEmpty {
-                ContentUnavailableView(
-                    search.query.count >= 2 ? "未找到城市" : "添加常用城市",
-                    systemImage: "building.2",
-                    description: Text("输入城市或区县名称，例如“济南”“上海”“历下区”。")
-                )
+                VStack(spacing: 8) {
+                    Image(systemName: "building.2")
+                        .font(.system(size: 28, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                    Text(search.query.count >= 2 ? "未找到城市" : "添加常用城市")
+                        .font(.headline)
+                    Text("输入城市或区县名称，例如“济南”“上海”“历下区”。")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
             } else {
                 ForEach(search.cities) { city in
                     NavigationLink {
@@ -245,7 +253,7 @@ private struct MapCitySearchView: View {
         .navigationTitle("下载城市地图")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $search.query, prompt: "搜索城市或区县")
-        .onChange(of: search.query) { _, _ in search.search() }
+        .onChange(of: search.query) { _ in search.search() }
     }
 }
 

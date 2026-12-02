@@ -4,8 +4,9 @@
 
 # Install the iPhone app from an IPA
 
-For iPhone users without a Mac or who prefer not to build from source. Requires iOS 17 or later.
-The project provides an **unsigned IPA** for an installer to re-sign using your own Apple account.
+For iPhone users without a Mac or who prefer not to build from source. The official v0.4.1 IPA requires iOS 17 or later;
+this compatibility branch lowers the deployment target to **iOS 16.1** and ships a GitHub Actions workflow to rebuild a 16.1 IPA.
+The project provides an **unsigned IPA** for an installer to re-sign using your own Apple account (TrollStore users can install the unsigned package directly).
 It is not an App Store or TestFlight package and cannot be installed simply by opening the file.
 
 [Download the sideload preview](https://github.com/mx3353672833-debug/moto-gps-waveshare/releases/tag/v0.4.1)

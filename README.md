@@ -275,7 +275,7 @@ iPhone 提供网络和定位，圆屏通过 BLE 连接手机。当前后台连�
 
 | 用途 | 环境 |
 | --- | --- |
-| iPhone App | iOS 17+；Mac、Xcode 16+ / Swift 6 工具链、XcodeGen |
+| iPhone App | iOS 16.1+（本兼容分支）；Mac、Xcode 16+ / Swift 6 工具链、XcodeGen |
 | 圆屏固件 | ESP-IDF **5.5.5**，Waveshare BSP **3.0.0** |
 | 共享 UI | LVGL **9.5.0 对应固定提交** |
 | 路线网关 | Node.js 20+；建议 Node.js 24+ 运行本文配置示例 |

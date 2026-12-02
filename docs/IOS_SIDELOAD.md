@@ -2,8 +2,9 @@
 
 # 使用 IPA 安装 iPhone App
 
-适用于已有 iPhone、但没有 Mac 或不想自行编译的用户。需要 iOS 17 或更新版本。
-本项目提供 **未签名 IPA**，由安装工具使用你自己的 Apple 账号重新签名。
+适用于已有 iPhone、但没有 Mac 或不想自行编译的用户。官方 v0.4.1 IPA 需要 iOS 17 或更新版本；
+本兼容分支已把部署目标降到 **iOS 16.1**，可用仓库内的 GitHub Actions 工作流重新生成 iOS 16.1 版未签名 IPA。
+本项目提供 **未签名 IPA**，由安装工具使用你自己的 Apple 账号重新签名（TrollStore 用户可直接安装未签名包）。
 它不是 App Store / TestFlight 安装包，也不能直接点开安装。
 
 [下载侧载测试版](https://github.com/mx3353672833-debug/moto-gps-waveshare/releases/tag/v0.4.1)

@@ -36,7 +36,7 @@ a reachable HTTPS gateway. The source ZIP is not an app installer.
 | Waveshare ESP32-S3-Touch-AMOLED-1.75C | 1 unit | The complete device; check the C at the end of the model. This project's configuration requires 32 MB Flash and 8 MB PSRAM |
 | USB-C cable | 1 | A cable that can transfer files / connect to a computer; a charge-only cable cannot flash |
 | Mac | 1 | Can run an Xcode that supports the iPhone OS version in use; the project needs the Swift 6 toolchain |
-| iPhone | 1 | iOS 17 or later; Bluetooth and precise location working |
+| iPhone | 1 | Official package iOS 17+; this compatibility branch iOS 16.1+; Bluetooth and precise location working |
 | Apple account | 1 | For signing and installing on your own phone from Xcode |
 | Battery | Optional | USB is enough for the first desktop verification; if you need a battery, have the seller confirm the dimensions, connector and polarity for the 1.75C |
 | Handlebar mount | Prepare when fitting it to the bike | Choose it according to the enclosure Waveshare currently offers and test-fit it; the repository's in-house V3 mount is not the same as a ready-made accessory for the Waveshare device |
