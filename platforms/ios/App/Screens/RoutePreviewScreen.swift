@@ -33,7 +33,7 @@ struct RoutePreviewScreen: View {
                     .accessibilityIdentifier("destination-change-button")
             }
         }
-        .sensoryFeedback(.selection, trigger: model.selectedRoutePreviewID)
+        .motoSensoryFeedback(.selection, trigger: model.selectedRoutePreviewID)
     }
 
     // MARK: Map
@@ -45,9 +45,11 @@ struct RoutePreviewScreen: View {
             origin: model.routePreviewOrigin,
             destination: place.location
         )
-        .containerRelativeFrame(.vertical) { length, _ in
-            dynamicTypeSize.isAccessibilitySize ? length * 0.34 : length * 0.5
-        }
+        .motoVerticalRelativeFrame(
+            minHeight: 200,
+            maxHeight: 420,
+            ratio: dynamicTypeSize.isAccessibilitySize ? 0.34 : 0.5
+        )
         .overlay(alignment: .bottom) {
             // Melt the map into the card instead of a hard edge.
             LinearGradient(colors: [.clear, Moto.canvas.opacity(0.9)], startPoint: .top, endPoint: .bottom)
@@ -231,7 +233,7 @@ struct RoutePreviewScreen: View {
             LinearGradient(colors: [Moto.canvas.opacity(0), Moto.canvas], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
         }
-        .sensoryFeedback(.impact(weight: .medium), trigger: model.isNavigationActive)
+        .motoSensoryFeedback(.impact(weight: .medium), trigger: model.isNavigationActive)
     }
 }
 

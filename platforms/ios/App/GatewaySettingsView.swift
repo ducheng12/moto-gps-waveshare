@@ -15,7 +15,7 @@ struct GatewaySettingsView: View {
                     }
                 }
         }
-        .presentationBackground(Moto.canvas)
+        .motoSheetBackground(Moto.canvas)
         .interactiveDismissDisabled(model.isUpdatingGateway)
     }
 }

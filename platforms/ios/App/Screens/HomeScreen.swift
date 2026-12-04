@@ -87,11 +87,11 @@ struct HomeScreen: View {
     private var hero: some View {
         VStack(spacing: 4) {
             DeviceStage(face: RoundFace.current(for: model))
-                .containerRelativeFrame(.vertical) { length, _ in
-                    dynamicTypeSize.isAccessibilitySize
-                        ? min(length * 0.25, 185)
-                        : min(max(length * 0.36, 200), 350)
-                }
+                .motoVerticalRelativeFrame(
+                    minHeight: 200,
+                    maxHeight: 350,
+                    ratio: dynamicTypeSize.isAccessibilitySize ? 0.25 : 0.36
+                )
             deviceStatusPill
         }
     }
@@ -145,7 +145,7 @@ struct HomeScreen: View {
                 TextField(
                     "",
                     text: $model.destinationQuery,
-                    prompt: Text("要去哪里？").foregroundStyle(Moto.inkSecondary)
+                    prompt: Text("要去哪里？").foregroundColor(Moto.inkSecondary)
                 )
                 .font(.title3.weight(.medium))
                 .foregroundStyle(Moto.ink)

@@ -112,13 +112,9 @@ extension View {
     /// system provides it, a quiet material everywhere else.
     @ViewBuilder
     func motoGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
-        } else {
-            self
-                .background(.ultraThinMaterial, in: shape)
-                .overlay { shape.stroke(Moto.hairline, lineWidth: 0.5) }
-        }
+        self
+            .background(.ultraThinMaterial, in: shape)
+            .overlay { shape.stroke(Moto.hairline, lineWidth: 0.5) }
     }
 
     /// Full-screen paper/ink canvas behind custom screens and grouped lists.
@@ -126,6 +122,54 @@ extension View {
         self
             .scrollContentBackground(.hidden)
             .background(Moto.canvas.ignoresSafeArea())
+    }
+
+    /// `presentationBackground(_:)` needs iOS 16.4. On iOS 16.1–16.3 the sheet
+    /// keeps the system background, so fall back to a matching material.
+    @ViewBuilder
+    func motoSheetBackground(_ color: Color) -> some View {
+        if #available(iOS 16.4, *) {
+            self.presentationBackground(color)
+        } else {
+            self.background(color.ignoresSafeArea())
+        }
+    }
+
+    /// `containerRelativeFrame` needs iOS 17. Resolve the same proportion
+    /// against the nearest scroll container instead.
+    func motoVerticalRelativeFrame(
+        minHeight: CGFloat,
+        maxHeight: CGFloat,
+        ratio: CGFloat
+    ) -> some View {
+        modifier(MotoVerticalRelativeFrame(
+            minHeight: minHeight,
+            maxHeight: maxHeight,
+            ratio: ratio
+        ))
+    }
+
+    /// `sensoryFeedback` needs iOS 17. Older systems simply skip the haptic.
+    @ViewBuilder
+    func motoSensoryFeedback(_ feedback: SensoryFeedback, trigger: some Equatable) -> some View {
+        if #available(iOS 17.0, *) {
+            self.sensoryFeedback(feedback, trigger: trigger)
+        } else {
+            self
+        }
+    }
+}
+
+/// iOS 16 stand-in for `containerRelativeFrame(.vertical)`.
+private struct MotoVerticalRelativeFrame: ViewModifier {
+    let minHeight: CGFloat
+    let maxHeight: CGFloat
+    let ratio: CGFloat
+
+    func body(content: Content) -> some View {
+        GeometryReader { proxy in
+            content.frame(height: min(max(proxy.size.height * ratio, minHeight), maxHeight))
+        }
     }
 }
 

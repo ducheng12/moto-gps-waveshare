@@ -88,7 +88,7 @@ struct MapDownloadsView: View {
                     }
                 }
         }
-        .presentationBackground(Moto.canvas)
+        .motoSheetBackground(Moto.canvas)
     }
 }
 
@@ -266,16 +266,11 @@ private struct MapCityDownloadView: View {
     var body: some View {
         List {
             Section {
-                Map(initialPosition: .region(region)) {
-                    MapPolygon(coordinates: corners)
-                        .foregroundStyle(Moto.ink.opacity(0.08))
-                        .stroke(Moto.ink, lineWidth: 2)
-                }
-                .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
-                .frame(height: 260)
-                .listRowInsets(EdgeInsets())
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .accessibilityLabel("\(city.name)离线地图下载范围")
+                CityDownloadRangeMap(region: region, corners: corners)
+                    .frame(height: 260)
+                    .listRowInsets(EdgeInsets())
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .accessibilityLabel("\(city.name)离线地图下载范围")
                 LabeledContent("下载区域", value: city.detail)
             } footer: {
                 Text("蓝框内的道路和建筑将保存在手机。范围覆盖所选城市或区县，边缘可能包括部分相邻地区。")
@@ -311,6 +306,64 @@ private struct MapCityDownloadView: View {
         let b = city.boundsWGS84
         return [(b[1], b[0]), (b[1], b[2]), (b[3], b[2]), (b[3], b[0])].map {
             CLLocationCoordinate2D(latitude: $0.0, longitude: $0.1)
+        }
+    }
+}
+
+/// iOS 16-compatible preview of the offline download extent.
+/// The SwiftUI `Map`/`MapPolygon` API is iOS 17 only, so this uses MapKit's
+/// `MKMapView` and draws the boundary as a polygon overlay.
+private struct CityDownloadRangeMap: UIViewRepresentable {
+    let region: MKCoordinateRegion
+    let corners: [CLLocationCoordinate2D]
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIView(context: Context) -> MKMapView {
+        let mapView = MKMapView(frame: .zero)
+        mapView.delegate = context.coordinator
+        mapView.mapType = .mutedStandard
+        mapView.pointOfInterestFilter = .excludingAll
+        mapView.showsCompass = false
+        mapView.showsScale = false
+        mapView.showsTraffic = false
+        mapView.isScrollEnabled = false
+        mapView.isZoomEnabled = false
+        mapView.isRotateEnabled = false
+        mapView.isPitchEnabled = false
+        return mapView
+    }
+
+    func updateUIView(_ mapView: MKMapView, context: Context) {
+        guard context.coordinator.signature != signature else { return }
+        context.coordinator.signature = signature
+
+        mapView.removeOverlays(mapView.overlays)
+        if corners.count >= 3 {
+            let polygon = MKPolygon(coordinates: corners, count: corners.count)
+            mapView.addOverlay(polygon, level: .aboveRoads)
+        }
+        mapView.setRegion(region, animated: false)
+    }
+
+    private var signature: String {
+        corners.map { "\($0.latitude),\($0.longitude)" }.joined(separator: "|")
+    }
+
+    final class Coordinator: NSObject, MKMapViewDelegate {
+        var signature = ""
+
+        func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
+            guard let polygon = overlay as? MKPolygon else {
+                return MKOverlayRenderer(overlay: overlay)
+            }
+            let renderer = MKPolygonRenderer(polygon: polygon)
+            renderer.fillColor = Moto.inkUIColor.withAlphaComponent(0.08)
+            renderer.strokeColor = Moto.inkUIColor
+            renderer.lineWidth = 2
+            return renderer
         }
     }
 }
