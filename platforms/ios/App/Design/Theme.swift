@@ -150,12 +150,28 @@ extension View {
     }
 
     /// `sensoryFeedback` needs iOS 17. Older systems simply skip the haptic.
+    /// `SensoryFeedback` itself is iOS 17-only, so the kind is described by
+    /// `MotoHaptic` and translated inside the availability check.
     @ViewBuilder
-    func motoSensoryFeedback(_ feedback: SensoryFeedback, trigger: some Equatable) -> some View {
+    func motoSensoryFeedback(_ haptic: MotoHaptic, trigger: some Equatable) -> some View {
         if #available(iOS 17.0, *) {
-            self.sensoryFeedback(feedback, trigger: trigger)
+            self.sensoryFeedback(haptic.feedback, trigger: trigger)
         } else {
             self
+        }
+    }
+}
+
+/// Haptic kinds used by the app, independent of the iOS 17-only API type.
+enum MotoHaptic {
+    case selection
+    case impactMedium
+
+    @available(iOS 17.0, *)
+    var feedback: SensoryFeedback {
+        switch self {
+        case .selection: return .selection
+        case .impactMedium: return .impact(weight: .medium)
         }
     }
 }

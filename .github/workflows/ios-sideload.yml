@@ -1,10 +1,6 @@
 name: iOS sideload build
 
 on:
-  push:
-    paths: ['platforms/ios/**', 'shared/**', 'scripts/ios/**', '.github/workflows/ios-sideload.yml']
-  pull_request:
-    paths: ['platforms/ios/**', 'shared/**', 'scripts/ios/**', '.github/workflows/ios-sideload.yml']
   workflow_dispatch:
 
 permissions:

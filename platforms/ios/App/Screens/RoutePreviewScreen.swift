@@ -233,7 +233,7 @@ struct RoutePreviewScreen: View {
             LinearGradient(colors: [Moto.canvas.opacity(0), Moto.canvas], startPoint: .top, endPoint: .center)
                 .ignoresSafeArea()
         }
-        .motoSensoryFeedback(.impact(weight: .medium), trigger: model.isNavigationActive)
+        .motoSensoryFeedback(.impactMedium, trigger: model.isNavigationActive)
     }
 }
 
