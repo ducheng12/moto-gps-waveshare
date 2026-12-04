@@ -12,8 +12,8 @@ concurrency:
 
 jobs:
   build-ios16-ipa:
-    runs-on: macos-15
-    timeout-minutes: 30
+    runs-on: macos-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
