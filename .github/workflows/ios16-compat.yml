@@ -7,12 +7,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ios16-compat-${{ github.ref }}
-  cancel-in-progress: true
+  group: ios16-compat-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   build-ios16-ipa:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
